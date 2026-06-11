@@ -2,302 +2,549 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Coffee With Me ☕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Coffee With Iris ☕</title>
 
 <style>
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  --cyan:#22f7ff;
+  --pink:#ff00e6;
+  --purple:#8a2bff;
+  --dark:#070710;
+}
+
+html,body{
+  width:100%;
+  min-height:100%;
 }
 
 body{
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-background:#070710;
-overflow:hidden;
-color:white;
+  min-height:100dvh;
+  font-family:"Segoe UI", Arial, sans-serif;
+  color:white;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:16px;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(138,43,255,.48), transparent 30%),
+    radial-gradient(circle at 90% 25%, rgba(34,247,255,.25), transparent 25%),
+    radial-gradient(circle at 50% 95%, rgba(255,0,230,.28), transparent 35%),
+    #070710;
 }
 
-body::before{
-content:"";
-position:fixed;
-width:200%;
-height:200%;
-background:
-radial-gradient(circle,#8a2be2 0%,transparent 25%),
-radial-gradient(circle,#00ffff 0%,transparent 20%),
-radial-gradient(circle,#ff00ff 0%,transparent 20%);
-animation:moveBg 18s linear infinite;
-opacity:.25;
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(5px);
+  opacity:.48;
+  z-index:0;
+  animation:orbMove 7s ease-in-out infinite alternate;
 }
 
-@keyframes moveBg{
-0%{transform:translate(-20%,-20%) rotate(0deg);}
-100%{transform:translate(-20%,-20%) rotate(360deg);}
+.orb1{width:180px;height:180px;background:var(--purple);top:6%;left:-70px;}
+.orb2{width:130px;height:130px;background:var(--cyan);right:-45px;top:22%;animation-delay:1.2s;}
+.orb3{width:160px;height:160px;background:var(--pink);bottom:3%;left:12%;animation-delay:2s;}
+
+@keyframes orbMove{
+  from{transform:translateY(0) scale(1);}
+  to{transform:translateY(34px) scale(1.1);}
+}
+
+.sparkle{
+  position:fixed;
+  z-index:1;
+  pointer-events:none;
+  opacity:.75;
+  animation:sparkleMove 8s linear infinite;
+}
+
+@keyframes sparkleMove{
+  from{transform:translateY(110dvh) rotate(0deg);opacity:0;}
+  15%{opacity:.9;}
+  to{transform:translateY(-15dvh) rotate(360deg);opacity:0;}
+}
+
+.wrap{
+  width:100%;
+  max-width:520px;
+  min-height:calc(100dvh - 32px);
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
 }
 
 .card{
-width:92%;
-max-width:430px;
-background:rgba(255,255,255,.08);
-backdrop-filter:blur(18px);
-border:1px solid rgba(255,255,255,.15);
-border-radius:28px;
-padding:28px;
-position:relative;
-z-index:2;
-box-shadow:
-0 0 20px #8a2be2,
-0 0 40px rgba(138,43,226,.4);
+  width:100%;
+  min-height:84dvh;
+  position:relative;
+  overflow:hidden;
+  border-radius:34px;
+  padding:24px 22px;
+  background:linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 0 30px rgba(138,43,255,.75),
+    inset 0 0 28px rgba(255,255,255,.035);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  display:flex;
+  flex-direction:column;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:linear-gradient(130deg, transparent, rgba(34,247,255,.16), rgba(255,0,230,.16), transparent);
+  pointer-events:none;
+}
+
+.topArea{
+  position:relative;
+  z-index:2;
 }
 
 .progress{
-width:100%;
-height:8px;
-background:rgba(255,255,255,.15);
-border-radius:50px;
-margin-bottom:25px;
-overflow:hidden;
+  height:8px;
+  width:100%;
+  border-radius:999px;
+  background:rgba(255,255,255,.18);
+  overflow:hidden;
+  margin-bottom:18px;
 }
 
 .progressFill{
-height:100%;
-width:20%;
-background:linear-gradient(90deg,#00ffff,#ff00ff);
-transition:.4s;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--cyan), var(--pink));
+  box-shadow:0 0 18px var(--pink);
+  transition:.4s ease;
+}
+
+.brand{
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.logo{
+  font-size:54px;
+  filter:drop-shadow(0 0 18px var(--pink));
+  animation:floatCoffee 2.5s ease-in-out infinite;
+}
+
+@keyframes floatCoffee{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
 }
 
 h1{
-text-align:center;
-font-size:30px;
-margin-bottom:10px;
-text-shadow:0 0 15px #ff00ff;
+  font-size:clamp(32px, 8vw, 44px);
+  text-shadow:0 0 18px var(--pink);
+  margin-top:4px;
 }
 
 .subtitle{
-text-align:center;
-opacity:.8;
-margin-bottom:25px;
+  color:rgba(255,255,255,.82);
+  margin-top:8px;
+  line-height:1.5;
+}
+
+.content{
+  position:relative;
+  z-index:2;
+  flex:1;
+  display:flex;
+  align-items:center;
 }
 
 .step{
-display:none;
-animation:fade .4s;
+  display:none;
+  width:100%;
+  animation:slideIn .35s ease;
 }
 
 .step.active{
-display:block;
+  display:block;
 }
 
-@keyframes fade{
-from{opacity:0;transform:translateY(20px);}
-to{opacity:1;transform:translateY(0);}
+@keyframes slideIn{
+  from{opacity:0;transform:translateY(16px) scale(.98);}
+  to{opacity:1;transform:translateY(0) scale(1);}
 }
 
 .question{
-font-size:22px;
-margin-bottom:20px;
-text-align:center;
+  font-size:clamp(26px, 6vw, 36px);
+  font-weight:800;
+  text-align:center;
+  line-height:1.2;
+  margin-bottom:22px;
 }
 
-input,select{
-width:100%;
-padding:14px;
-border:none;
-outline:none;
-border-radius:15px;
-background:rgba(255,255,255,.1);
-color:white;
-font-size:16px;
+.smallText{
+  text-align:center;
+  color:rgba(255,255,255,.78);
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+.field{
+  width:100%;
+  min-height:62px;
+  border:none;
+  outline:none;
+  border-radius:20px;
+  background:rgba(255,255,255,.13);
+  color:white;
+  font-size:18px;
+  padding:16px;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.field:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 18px rgba(34,247,255,.38), inset 0 0 18px rgba(0,0,0,.2);
+}
+
+input[type="date"], input[type="time"]{
+  -webkit-appearance:none;
+  appearance:none;
+  color-scheme:dark;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,.5);
 }
 
 select option{
-color:black;
+  color:#111;
+}
+
+.actions{
+  display:grid;
+  gap:12px;
+  margin-top:22px;
 }
 
 button{
-width:100%;
-padding:15px;
-margin-top:20px;
-border:none;
-border-radius:15px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-background:linear-gradient(90deg,#00ffff,#ff00ff);
-color:white;
-box-shadow:0 0 20px rgba(255,0,255,.5);
-transition:.3s;
+  width:100%;
+  min-height:60px;
+  border:none;
+  border-radius:22px;
+  font-size:18px;
+  font-weight:800;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(90deg, var(--cyan), #9b58ff, var(--pink));
+  box-shadow:0 0 24px rgba(255,0,230,.45);
+  transition:.18s ease;
 }
 
-button:hover{
-transform:scale(1.03);
+button:active{
+  transform:scale(.98);
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.ghost{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:none;
+}
+
+.error{
+  min-height:22px;
+  margin-top:12px;
+  color:#ffb4f5;
+  text-align:center;
+  font-weight:700;
+}
+
+.summaryBox{
+  background:rgba(0,0,0,.24);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:18px;
+  line-height:2;
+  font-size:17px;
 }
 
 .final{
-text-align:center;
-display:none;
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:5;
+  width:100%;
+  height:100%;
+  padding:30px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.035));
+}
+
+.final .big{
+  font-size:92px;
+  animation:floatCoffee 2.2s ease-in-out infinite;
+  margin-bottom:16px;
 }
 
 .final h2{
-font-size:30px;
-margin-bottom:15px;
-color:#00ffff;
-text-shadow:0 0 20px #00ffff;
+  font-size:44px;
+  margin-bottom:14px;
+  color:var(--cyan);
+  text-shadow:0 0 22px var(--cyan);
 }
 
-.coffee{
-font-size:70px;
-animation:float 2s ease-in-out infinite;
+.final p{
+  color:rgba(255,255,255,.86);
+  line-height:1.7;
+  font-size:18px;
 }
 
-@keyframes float{
-0%,100%{transform:translateY(0);}
-50%{transform:translateY(-10px);}
+@media (max-width:420px){
+  body{padding:12px;}
+  .wrap{min-height:calc(100dvh - 24px);}
+  .card{min-height:88dvh;padding:22px 18px;border-radius:30px;}
+  .logo{font-size:50px;}
+  .field{font-size:17px;}
+}
+
+@media (max-height:720px){
+  .card{min-height:94dvh;padding:18px;}
+  .logo{font-size:42px;}
+  .brand{margin-bottom:8px;}
+  .question{font-size:24px;margin-bottom:16px;}
+  .field{min-height:56px;}
+  button{min-height:56px;}
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
 
-<div class="progress">
-<div class="progressFill" id="bar"></div>
-</div>
+<span class="sparkle" style="left:12%;animation-delay:0s;">✨</span>
+<span class="sparkle" style="left:32%;animation-delay:1.4s;">☕</span>
+<span class="sparkle" style="left:72%;animation-delay:2.5s;">💜</span>
+<span class="sparkle" style="left:88%;animation-delay:4s;">✨</span>
 
-<h1>☕ Iris</h1>
-<div class="subtitle">Let's plan a coffee together</div>
+<div class="wrap">
+  <div class="card" id="card">
 
-<div class="step active" id="s1">
-<div class="question">Which day works for you? 📅</div>
-<input type="date" id="day">
-<button onclick="next(2,20)">Next</button>
-</div>
+    <div class="topArea" id="topArea">
+      <div class="progress">
+        <div class="progressFill" id="bar"></div>
+      </div>
 
-<div class="step" id="s2">
-<div class="question">What time? ⏰</div>
-<input type="time" id="time">
-<button onclick="next(3,40)">Next</button>
-</div>
+      <div class="brand">
+        <div class="logo">☕</div>
+        <h1>Hey Iris</h1>
+        <div class="subtitle">I made this little page to plan coffee together.</div>
+      </div>
+    </div>
 
-<div class="step" id="s3">
-<div class="question">Choose a coffee shop ☕</div>
-<select id="shop">
-<option value="">Select</option>
-<option>Starbucks</option>
-<option>Dutch Bros</option>
-<option>Little Bear Coffee</option>
-<option>Satellite Coffee</option>
-<option>Humble Coffee</option>
-<option>Other</option>
-</select>
-<button onclick="next(4,60)">Next</button>
-</div>
+    <div class="content" id="content">
+      <div class="step active" id="s0">
+        <div class="question">Want to grab coffee with me?</div>
+        <p class="smallText">Pick the day, time, coffee shop, and meeting location.</p>
+        <div class="actions">
+          <button type="button" onclick="goStep(1)">Start Planning ✨</button>
+        </div>
+      </div>
 
-<div class="step" id="s4">
-<div class="question">Where should we meet? 📍</div>
-<input type="text" id="location"
-placeholder="Enter address or location">
-<button onclick="review()">Review</button>
-</div>
+      <div class="step" id="s1">
+        <div class="question">Which day works for you? 📅</div>
+        <input class="field" type="date" id="day">
+        <div class="error" id="err1"></div>
+        <div class="actions">
+          <button type="button" onclick="validateDay()">Next</button>
+          <button class="ghost" type="button" onclick="goStep(0)">Back</button>
+        </div>
+      </div>
 
-<div class="step" id="s5">
-<div class="question">Looks good? ✨</div>
+      <div class="step" id="s2">
+        <div class="question">What time sounds good? ⏰</div>
+        <input class="field" type="time" id="time">
+        <div class="error" id="err2"></div>
+        <div class="actions">
+          <button type="button" onclick="validateTime()">Next</button>
+          <button class="ghost" type="button" onclick="goStep(1)">Back</button>
+        </div>
+      </div>
 
-<div id="summary"
-style="line-height:2;margin-top:15px;"></div>
+      <div class="step" id="s3">
+        <div class="question">Choose a coffee shop ☕</div>
+        <select class="field" id="shop">
+          <option value="">Select one</option>
+          <option>Starbucks</option>
+          <option>Dutch Bros</option>
+          <option>Black Rock Coffee Bar</option>
+          <option>Satellite Coffee</option>
+          <option>Little Bear Coffee</option>
+          <option>Humble Coffee</option>
+          <option>Cutbow Coffee</option>
+          <option>Other</option>
+        </select>
+        <div class="error" id="err3"></div>
+        <div class="actions">
+          <button type="button" onclick="validateShop()">Next</button>
+          <button class="ghost" type="button" onclick="goStep(2)">Back</button>
+        </div>
+      </div>
 
-<button id="sendBtn" onclick="submitData()">
-Send Answer
-</button>
-</div>
+      <div class="step" id="s4">
+        <div class="question">Where should we meet? 📍</div>
+        <input class="field" type="text" id="location" placeholder="Example: Starbucks - Wyoming Blvd NE">
+        <div class="error" id="err4"></div>
+        <div class="actions">
+          <button type="button" onclick="reviewPlan()">Review Plan</button>
+          <button class="ghost" type="button" onclick="goStep(3)">Back</button>
+        </div>
+      </div>
 
-<div class="final" id="final">
-<div class="coffee">☕</div>
-<h2>Thank You Iris</h2>
-<p>Your answer has been saved.</p>
-</div>
+      <div class="step" id="s5">
+        <div class="question">Does this look good? ✨</div>
+        <div class="summaryBox" id="summary"></div>
+        <div class="error" id="err5"></div>
+        <div class="actions">
+          <button id="sendBtn" type="button" onclick="submitData()">Send Answer ☕</button>
+          <button class="ghost" type="button" onclick="goStep(4)">Edit Location</button>
+        </div>
+      </div>
+    </div>
 
+    <div class="final" id="final">
+      <div class="big">☕</div>
+      <h2>Perfect!</h2>
+      <p>Your coffee plan has been saved.<br>Looking forward to seeing you ✨</p>
+    </div>
+
+  </div>
 </div>
 
 <script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxl0F-fJY0JEFqxrvJMajnB3PW10dM1wyPPt8kcUceCrFLaLlYTIK0crEfFVTf3nYKx/exec";
 
-const GOOGLE_SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbxl0F-fJY0JEFqxrvJMajnB3PW10dM1wyPPt8kcUceCrFLaLlYTIK0crEfFVTf3nYKx/exec";
+const bar = document.getElementById("bar");
+let submitted = false;
 
-const bar=document.getElementById("bar");
-
-function next(id,p){
-document.querySelectorAll(".step")
-.forEach(x=>x.classList.remove("active"));
-
-document.getElementById("s"+id)
-.classList.add("active");
-
-bar.style.width=p+"%";
+function clearErrors(){
+  document.querySelectorAll(".error").forEach(e => e.innerText = "");
 }
 
-function review(){
+function goStep(num){
+  clearErrors();
+  document.querySelectorAll(".step").forEach(step => {
+    step.classList.remove("active");
+    step.style.display = "";
+  });
 
-let day=document.getElementById("day").value;
-let time=document.getElementById("time").value;
-let shop=document.getElementById("shop").value;
-let location=document.getElementById("location").value;
+  document.getElementById("s" + num).classList.add("active");
+  const progress = [0, 20, 40, 60, 80, 100][num] || 0;
+  bar.style.width = progress + "%";
+}
 
-document.getElementById("summary").innerHTML=
-`
-📅 <b>${day}</b><br>
-⏰ <b>${time}</b><br>
-☕ <b>${shop}</b><br>
-📍 <b>${location}</b>
-`;
+function validateDay(){
+  if(!document.getElementById("day").value){
+    document.getElementById("err1").innerText = "Please choose a day first.";
+    return;
+  }
+  goStep(2);
+}
 
-next(5,80);
+function validateTime(){
+  if(!document.getElementById("time").value){
+    document.getElementById("err2").innerText = "Please choose a time first.";
+    return;
+  }
+  goStep(3);
+}
+
+function validateShop(){
+  if(!document.getElementById("shop").value){
+    document.getElementById("err3").innerText = "Please choose a coffee shop.";
+    return;
+  }
+  goStep(4);
+}
+
+function reviewPlan(){
+  const location = document.getElementById("location").value.trim();
+
+  if(!location){
+    document.getElementById("err4").innerText = "Please enter the meeting location.";
+    return;
+  }
+
+  const day = document.getElementById("day").value;
+  const time = document.getElementById("time").value;
+  const shop = document.getElementById("shop").value;
+
+  document.getElementById("summary").innerHTML = `
+    📅 <b>Day:</b> ${day}<br>
+    ⏰ <b>Time:</b> ${time}<br>
+    ☕ <b>Coffee Shop:</b> ${shop}<br>
+    📍 <b>Location:</b> ${location}
+  `;
+
+  goStep(5);
+}
+
+function showSuccess(){
+  document.getElementById("topArea").style.display = "none";
+  document.getElementById("content").style.display = "none";
+  document.getElementById("final").style.display = "flex";
 }
 
 function submitData(){
+  if(submitted) return;
 
-const btn = document.getElementById("sendBtn");
-btn.disabled = true;
-btn.innerText = "Sending...";
+  const btn = document.getElementById("sendBtn");
+  btn.disabled = true;
+  btn.innerText = "Sending...";
+  submitted = true;
 
-let data={
-day:document.getElementById("day").value,
-time:document.getElementById("time").value,
-shop:document.getElementById("shop").value,
-location:document.getElementById("location").value
-};
+  const data = {
+    day: document.getElementById("day").value,
+    time: document.getElementById("time").value,
+    shop: document.getElementById("shop").value,
+    location: document.getElementById("location").value.trim()
+  };
 
-fetch(GOOGLE_SCRIPT_URL,{
-method:"POST",
-body:JSON.stringify(data)
-})
-.then(r=>r.json())
-.then(()=>{
-
-document.querySelector(".card")
-.querySelectorAll(".step")
-.forEach(x=>x.style.display="none");
-
-document.querySelector(".progress")
-.style.display="none";
-
-document.getElementById("final")
-.style.display="block";
-
-})
-.catch(err=>{
-btn.disabled = false;
-btn.innerText = "Send Answer";
-alert("Error saving data");
-});
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(response => response.json())
+  .then(() => {
+    showSuccess();
+  })
+  .catch(() => {
+    submitted = false;
+    btn.disabled = false;
+    btn.innerText = "Send Answer ☕";
+    document.getElementById("err5").innerText = "Could not save. Please try again.";
+  });
 }
 </script>
-
 </body>
 </html>
